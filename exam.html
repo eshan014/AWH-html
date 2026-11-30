@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form</title>
+<style>
+.fr {
+	border: 2px solid #000000;
+}
+</style>
+</head>
+<body style="background-color: #f0b66d">
+<center><h1>Online Exam</h1></center>
+<form id="myForm">
+
+<label>Enter your name: </label>
+<input type="text" name="name">
+<br><br>
+<label>Register No: </label>
+<input type="text" name="regno">
+<br><br>
+<label>Date: </label>
+<input type="date" name="date">
+<br><br>
+
+<center><h2>QUESTIONS</h2></center>
+<center><h3>Attend all questions</h3></center>
+<br>
+
+<label>1. What does html stand for? </label>
+<br><br>
+<input type="radio" name="q1" value="op1">Hyper text markup language<br>
+<input type="radio" name="q1" value="op2">High Text Machine Language<br>
+<input type="radio" name="q1" value="op3">Hyper Text Machine Language<br>
+<br><br>
+
+<label>2. How many HTML tags are available in HTML?</label>
+<br><br>
+<input type="radio" name="q2" value="op4">6<br>
+<input type="radio" name="q2" value="op5">4<br>
+<input type="radio" name="q2" value="op6">3<br>
+<br><br>
+
+<label>3. What is the difference between opening and closing tags?</label>
+<br><br>
+<input type="radio" name="q3" value="op7">Both have slash<br>
+<input type="radio" name="q3" value="op8">Closing tag has slash<br>
+<input type="radio" name="q3" value="op9">There is no difference<br>
+<br><br>
+
+<label>4. Which tag is used to create a hyperlink?</label>
+<br><br>
+<input type="radio" name="q4" value="op10">&lt;a&gt;<br>
+<input type="radio" name="q4" value="op11">&lt;p&gt;<br>
+<input type="radio" name="q4" value="op12">&lt;h1&gt;<br>
+<br><br>
+
+<label>5. Which tag is used to create an image?</label>
+<br><br>
+<input type="radio" name="q5" value="op13">&lt;img&gt;<br>
+<input type="radio" name="q5" value="op14">&lt;table&gt;<br>
+<input type="radio" name="q5" value="op15">&lt;body&gt;<br>
+<br><br>
+
+<center>
+<input type="submit" value="Register">
+</center>
+</form>
+
+<p id="result"></p>
+
+<script>
+const answerKey = {
+	q1: "op1",
+	q2: "op4",
+	q3: "op8",
+	q4: "op10",
+	q5: "op13"
+};
+
+const marksPerQuestion = 1;
+const form = document.getElementById("myForm");
+const resultEl = document.getElementById("result");
+
+function validateForm(formData) {
+	const name = formData.get("name")?.trim();
+	const regno = formData.get("regno")?.trim();
+
+	if (!name) {
+		alert("Name must be filled");
+		return false;
+	}
+	if (!regno) {
+		alert("Register Number must be filled");
+		return false;
+	}
+	return true;
+}
+
+form.addEventListener("submit", (event) => {
+	event.preventDefault();
+
+	const formData = new FormData(form);
+	if (!validateForm(formData)) {
+		return;
+	}
+
+	let score = 0;
+	const totalQuestions = Object.keys(answerKey).length;
+
+	for (const [question, correctAnswer] of Object.entries(answerKey)) {
+		const selectedAnswer = formData.get(question);
+		if (selectedAnswer === correctAnswer) {
+			score += marksPerQuestion;
+		}
+	}
+
+	const maxMarks = totalQuestions * marksPerQuestion;
+	const message = `You scored ${score} out of ${maxMarks} marks.`;
+	resultEl.textContent = message;
+	alert(message);
+});
+</script>
+
+</body>
+</html>
