@@ -2,28 +2,24 @@
 <body>
 <table border=1>
 <tr>
-<th> ATTENDANCE PERCENTAGE</th>
+<th>ELECTRICITY</th>
 <th> SCORE </th>
 </tr>
 <tr>
-<td> 91-100</td>
-<td> 8 </td>
+<td>Up to 100</td>
+<td>1.50</td>
 </tr>
 <tr>
-<td> 87-90</td>
-<td> 7 </td>
+<td>101-200</td>
+<td>2.50</td>
 </tr>
  <tr>
-<td> 83-86</td>
-<td> 5 </td>
+<td>201-300</td>
+<td>4.00</td>
 </tr>
 <tr>
-<td> 79-82</td>
-<td> 3 </td>
-</tr>
-<tr>
-<td> 75-78</td>
-<td> 1 </td>
+<td>Above 300</td>
+<td>5</td>
 </tr>
 </table>
 <form method="post" action="">
@@ -37,24 +33,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = $_POST['name'] ?? "";
     $cno = (int)($_POST['cno'] ?? 0);
     $cu = (int)($_POST['cu'] ?? 0);
-    echo "Name: " . $name;
+    echo "Name: " . $name ;
     if ($cu < 100) {
-        echo "<br>" . $cu . " = bill is 200rs";
+        $bal = $cu * 1.50;
+        echo "<br>" . $cu . " = bill is " . $bal ."";
+    }        
+    elseif ($cu >= 101 && $cu <= 200) {
+       $bal = $cu * 2.50;
+       echo "<br>" . $cu . " = bill is " . $bal ."";
     }
-    elseif ($cu >= 100 && $attper < 150) {
-       $bal = $cu - 100;
-       $price = 200 + $bal * .50;
-       echo "<br>" . $cu . " = bill is " . $price ."";
+    elseif ($cu >= 201 && $cu <= 300) {
+       $bal = $cu * 4.00;
+       echo "<br>" . $cu . " = bill is " . $bal ."";
     }
-    elseif ($cu >= 150 && $attper <= 200) {
-       $bal = $cu - 100;
-       $price = 200 + 50 * .50 + $bal * .75;
-       echo "<br>" . $cu . " = bill is " . $price ."";
-    }
-    elseif ($cu > 200) {
-       $bal = $cu - 100;
-       $price = 200 + 50 * .50 + 50 * .75 + $bal * 1.00;
-       echo "<br>" . $cu . " = bill is " . $price ."";
+    elseif ($cu > 300) {
+       $bal = $cu * 5.00;
+       echo "<br>" . $cu . " = bill is " . $bal ."";
     }
     else {
         echo "<br>" . $ci . " I dont know";
